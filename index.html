@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALF'S TOURS | Discover the Beauty of Africa</title>
+<meta name="description" content="Africa's premier luxury tour company. Safaris, cultural journeys & beach escapes across Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== HERO ===== */
+#hero { position:relative; height:100vh; min-height:680px; display:flex; align-items:center; overflow:hidden; }
+.hero-slides { position:absolute; inset:0; }
+.slide { position:absolute; inset:0; opacity:0; transition:opacity 1.4s ease; }
+.slide.active { opacity:1; }
+.slide img { width:100%; height:100%; object-fit:cover; }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.8) 100%); z-index:1; }
+.hero-content { position:relative; z-index:2; color:var(--white); }
+.hero-content .eyebrow { color:var(--gold); margin-bottom:18px; display:block; }
+.hero-title { font-size:clamp(3rem,8vw,6.5rem); font-weight:300; line-height:1.03; margin-bottom:22px; }
+.hero-title em { font-style:italic; color:var(--gold); }
+.hero-sub { color:rgba(255,255,255,0.82); font-size:clamp(1rem,1.8vw,1.18rem); max-width:520px; margin-bottom:38px; line-height:1.75; font-weight:300; }
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.hero-scroll { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px; color:rgba(255,255,255,0.55); font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; animation:bounce 2.5s infinite; }
+.hero-scroll-line { width:1px; height:36px; background:linear-gradient(to bottom,rgba(255,255,255,0.6),transparent); }
+.slide-dots { position:absolute; bottom:44px; right:44px; z-index:2; display:flex; gap:8px; }
+.sdot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.38); cursor:pointer; transition:all var(--transition); }
+.sdot.on { background:var(--gold); width:22px; border-radius:3px; }
+.hero-stats-bar { position:absolute; bottom:0; left:0; right:0; z-index:2; background:rgba(0,0,0,0.45); backdrop-filter:blur(12px); border-top:1px solid rgba(212,175,55,0.2); display:grid; grid-template-columns:repeat(4,1fr); }
+.hstat { padding:18px 28px; text-align:center; border-right:1px solid rgba(255,255,255,0.08); }
+.hstat:last-child { border-right:none; }
+.hstat-num { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; color:var(--gold); line-height:1; }
+.hstat-lbl { font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:4px; }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+/* ===== SEARCH BAR ===== */
+.search-wrap { background:var(--surface); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); padding:8px; display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:4px; max-width:860px; margin:-38px auto 0; position:relative; z-index:10; }
+.sf { padding:14px 18px; display:flex; flex-direction:column; gap:3px; border-radius:10px; cursor:pointer; transition:background var(--transition); }
+.sf:hover { background:var(--surface-2); }
+.sf label { font-size:0.65rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); pointer-events:none; }
+.sf select, .sf input { background:none; border:none; outline:none; font-family:'Inter',sans-serif; font-size:0.9rem; color:var(--text); font-weight:500; width:100%; cursor:pointer; }
+.sf select option { background:var(--surface); }
+.sdiv { width:1px; background:var(--border); margin:10px 0; }
+
+/* ===== ABOUT STRIP ===== */
+#about { background:var(--surface); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.about-imgs { position:relative; }
+.ab-main { width:100%; height:500px; border-radius:var(--radius-lg); overflow:hidden; }
+.ab-main img { width:100%; height:100%; object-fit:cover; }
+.ab-accent { position:absolute; bottom:-24px; right:-24px; width:190px; height:190px; border-radius:var(--radius-lg); overflow:hidden; border:5px solid var(--surface); box-shadow:var(--shadow-lg); }
+.ab-accent img { width:100%; height:100%; object-fit:cover; }
+.ab-badge { position:absolute; top:28px; left:-20px; background:var(--gold); color:var(--charcoal); border-radius:var(--radius); padding:14px 20px; box-shadow:var(--shadow); text-align:center; }
+.ab-badge .big { font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:700; line-height:1; }
+.ab-badge .sm { font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-top:2px; }
+.about-text h2 { margin-bottom:16px; }
+.about-text p { color:var(--text-muted); margin-bottom:18px; line-height:1.82; }
+.feat-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:28px 0; }
+.feat { display:flex; gap:12px; align-items:flex-start; }
+.feat-icon { width:40px; height:40px; border-radius:10px; background:var(--gold-dim); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.feat-text h4 { font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:700; margin-bottom:2px; }
+.feat-text p { font-size:0.78rem; color:var(--text-muted); margin:0; }
+
+/* ===== DESTINATIONS ===== */
+#destinations { background:var(--bg); }
+.dest-grid { display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:auto auto; gap:20px; }
+.dcard { position:relative; border-radius:var(--radius-lg); overflow:hidden; cursor:pointer; transition:transform var(--transition), box-shadow var(--transition); box-shadow:var(--shadow); }
+.dcard:hover { transform:translateY(-7px); box-shadow:var(--shadow-lg); }
+.dcard.big { grid-column:span 2; }
+.dcard img { width:100%; height:300px; object-fit:cover; transition:transform 0.55s ease; display:block; }
+.dcard.big img { height:360px; }
+.dcard:hover img { transform:scale(1.06); }
+.dcard-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.15) 55%, transparent 100%); }
+.dcard-body { position:absolute; bottom:0; left:0; right:0; padding:24px; color:var(--white); }
+.dcard-sub { font-size:0.65rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.dcard-name { font-family:'Cormorant Garamond',serif; font-size:1.65rem; font-weight:600; margin-bottom:10px; }
+.dcard-foot { display:flex; align-items:center; justify-content:space-between; }
+.dcard-price { font-size:0.78rem; color:rgba(255,255,255,0.65); }
+.dcard-price strong { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--gold); }
+.dcard-btn { font-size:0.7rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; padding:7px 15px; border:1px solid rgba(255,255,255,0.45); border-radius:3px; color:var(--white); background:none; cursor:pointer; transition:all var(--transition); }
+.dcard-btn:hover { background:var(--gold); border-color:var(--gold); color:var(--charcoal); }
+
+/* ===== PACKAGES ===== */
+#packages { background:var(--charcoal); }
+#packages .sec-hdr h2 { color:var(--white); }
+#packages .sec-hdr p { color:rgba(255,255,255,0.55); }
+.pkg-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.pcard { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius-lg); overflow:hidden; transition:all var(--transition); position:relative; }
+.pcard:hover { border-color:var(--gold); transform:translateY(-8px); box-shadow:0 20px 56px rgba(0,0,0,0.5); }
+.pcard.featured { background:var(--green); border-color:var(--green-light); }
+.pcard-img { height:190px; overflow:hidden; position:relative; }
+.pcard-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
+.pcard:hover .pcard-img img { transform:scale(1.07); }
+.pbadge { position:absolute; top:12px; right:12px; background:var(--gold); color:var(--charcoal); font-size:0.62rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:5px 10px; border-radius:2px; }
+.pcard-body { padding:22px; }
+.pcard-type { font-size:0.65rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:7px; }
+.pcard-name { font-family:'Cormorant Garamond',serif; font-size:1.45rem; color:var(--white); margin-bottom:16px; }
+.pcard-list { list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+.pcard-list li { font-size:0.8rem; color:rgba(255,255,255,0.65); display:flex; gap:8px; align-items:center; }
+.pcard-list li::before { content:'✓'; color:var(--gold); font-weight:700; }
+.pcard-price { display:flex; align-items:baseline; gap:4px; margin-bottom:18px; }
+.pcard-from,.pcard-per { font-size:0.72rem; color:rgba(255,255,255,0.45); }
+.pcard-amt { font-family:'Cormorant Garamond',serif; font-size:2.1rem; font-weight:600; color:var(--gold); }
+.pcard .btn { width:100%; justify-content:center; }
+
+/* ===== WHY US ===== */
+#why { background:var(--surface); }
+.why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.wcard { padding:30px 22px; border-radius:var(--radius); background:var(--surface-2); border:1px solid var(--border); text-align:center; transition:all var(--transition); }
+.wcard:hover { border-color:var(--gold); transform:translateY(-5px); box-shadow:var(--shadow); }
+.wicon { width:60px; height:60px; border-radius:16px; background:var(--gold-dim); display:flex; align-items:center; justify-content:center; font-size:1.55rem; margin:0 auto 18px; transition:background var(--transition); }
+.wcard:hover .wicon { background:var(--gold); }
+.wcard h4 { font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:700; margin-bottom:7px; }
+.wcard p { font-size:0.8rem; color:var(--text-muted); line-height:1.6; }
+
+/* ===== TESTIMONIALS ===== */
+#testimonials { background:var(--bg); overflow:hidden; }
+.ttrack-wrap { overflow:hidden; }
+.ttrack { display:flex; gap:22px; transition:transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+.tcard { flex:0 0 370px; background:var(--surface); border-radius:var(--radius-lg); padding:32px; border:1px solid var(--border); box-shadow:var(--shadow); }
+.tstars { color:var(--gold); font-size:0.85rem; letter-spacing:2px; margin-bottom:14px; }
+.tquote { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; line-height:1.75; color:var(--text); margin-bottom:24px; }
+.tperson { display:flex; align-items:center; gap:12px; }
+.tava { width:46px; height:46px; border-radius:50%; overflow:hidden; flex-shrink:0; }
+.tava img { width:100%; height:100%; object-fit:cover; }
+.tname { font-family:'Inter',sans-serif; font-size:0.86rem; font-weight:700; }
+.tfrom { font-size:0.73rem; color:var(--text-muted); margin-top:2px; }
+.tcontrols { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:44px; }
+.tarrow { width:42px; height:42px; border-radius:50%; border:1.5px solid var(--border); background:var(--surface); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:0.9rem; color:var(--text); transition:all var(--transition); }
+.tarrow:hover { border-color:var(--gold); color:var(--gold); }
+.tdots { display:flex; gap:6px; }
+.tdot { width:6px; height:6px; border-radius:50%; background:var(--border); cursor:pointer; transition:all var(--transition); }
+.tdot.on { background:var(--gold); width:18px; border-radius:3px; }
+
+/* ===== GALLERY PREVIEW ===== */
+#gallery-prev { background:var(--charcoal); }
+#gallery-prev .sec-hdr h2 { color:var(--white); }
+#gallery-prev .sec-hdr p { color:rgba(255,255,255,0.5); }
+.gal-grid { display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:200px 200px; gap:14px; }
+.gitem { border-radius:var(--radius); overflow:hidden; position:relative; cursor:pointer; }
+.gitem:nth-child(1) { grid-row:span 2; }
+.gitem:nth-child(4) { grid-row:span 2; }
+.gitem img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
+.gitem:hover img { transform:scale(1.08); }
+.ghover { position:absolute; inset:0; background:rgba(0,0,0,0.42); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity var(--transition); }
+.gitem:hover .ghover { opacity:1; }
+.ghover span { color:var(--white); font-size:1.6rem; }
+.gal-more { text-align:center; margin-top:36px; }
+
+/* ===== BLOG ===== */
+#blog { background:var(--bg); }
+.blog-grid { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:26px; }
+.bcard { background:var(--surface); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow); transition:all var(--transition); }
+.bcard:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.bimg { overflow:hidden; }
+.bimg img { width:100%; height:220px; object-fit:cover; transition:transform 0.5s ease; }
+.bcard:first-child .bimg img { height:300px; }
+.bcard:hover .bimg img { transform:scale(1.05); }
+.bbody { padding:22px; }
+.btag { font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:9px; }
+.btitle { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; line-height:1.3; margin-bottom:9px; }
+.bcard:first-child .btitle { font-size:1.62rem; }
+.bexcerpt { font-size:0.81rem; color:var(--text-muted); line-height:1.65; margin-bottom:16px; }
+.bmeta { display:flex; justify-content:space-between; font-size:0.73rem; color:var(--text-muted); }
+.bmeta .more { color:var(--gold); font-weight:700; }
+
+/* ===== CTA BANNER ===== */
+#cta-banner { position:relative; padding:100px 0; overflow:hidden; text-align:center; }
+#cta-banner img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#cta-banner .overlay { position:absolute; inset:0; background:rgba(0,0,0,0.62); }
+#cta-banner .inner { position:relative; z-index:1; color:var(--white); }
+#cta-banner h2 { color:var(--white); margin-bottom:14px; }
+#cta-banner p { color:rgba(255,255,255,0.75); max-width:520px; margin:0 auto 32px; line-height:1.8; }
+#cta-banner .btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px) {
+  .dest-grid { grid-template-columns:repeat(2,1fr); }
+  .dcard.big { grid-column:span 1; }
+  .pkg-grid { grid-template-columns:repeat(2,1fr); }
+  .why-grid { grid-template-columns:repeat(2,1fr); }
+  .blog-grid { grid-template-columns:1fr 1fr; }
+  .search-wrap { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:768px) {
+  .about-grid { grid-template-columns:1fr; gap:40px; }
+  .dest-grid { grid-template-columns:1fr; }
+  .gal-grid { grid-template-columns:repeat(2,1fr); grid-template-rows:auto; }
+  .gitem:nth-child(1),.gitem:nth-child(4) { grid-row:span 1; }
+  .blog-grid { grid-template-columns:1fr; }
+  .hstat-num { font-size:1.5rem; }
+  .hero-stats-bar { grid-template-columns:repeat(2,1fr); }
+  .search-wrap { grid-template-columns:1fr; }
+  .feat-grid { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .pkg-grid { grid-template-columns:1fr; }
+  .why-grid { grid-template-columns:1fr; }
+  .tcard { flex:0 0 calc(100vw - 56px); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><img src="logo.png" alt="CALF'S TOURS" class="logo-img"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn">🌙</button>
+      <a href="contact.html#booking" class="btn btn-gold btn-sm">Book Now</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mob-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="packages.html">Packages</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html#booking" class="btn btn-gold" style="margin-top:12px;">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-slides">
+    <div class="slide active"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1600&q=80" alt="African safari landscape"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=1600&q=80" alt="African elephant"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1600&q=80" alt="Victoria Falls"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1580892740054-5a8b1e7e7ad8?w=1600&q=80" alt="African beach"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">✦ CALF'S TOURS — Doing More For Less ✦</span>
+      <h1 class="hero-title">Explore Africa<br><em>Like Never Before</em></h1>
+      <p class="hero-sub">Experience breathtaking safaris, luxury getaways, cultural adventures and unforgettable journeys across Africa's most magnificent landscapes.</p>
+      <div class="hero-btns">
+        <a href="destinations.html" class="btn btn-gold">✦ Explore Tours</a>
+        <a href="contact.html#booking" class="btn btn-outline-white">Book Your Adventure →</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide-dots" id="sdots"></div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div>Scroll</div>
+  <div class="hero-stats-bar">
+    <div class="hstat"><div class="hstat-num" data-count="15000" data-suffix="+">0</div><div class="hstat-lbl">Happy Travelers</div></div>
+    <div class="hstat"><div class="hstat-num" data-count="50" data-suffix="+">0</div><div class="hstat-lbl">Destinations</div></div>
+    <div class="hstat"><div class="hstat-num" data-count="12" data-suffix="+">0</div><div class="hstat-lbl">Years of Excellence</div></div>
+    <div class="hstat"><div class="hstat-num" data-count="99" data-suffix="%">0</div><div class="hstat-lbl">Satisfaction Rate</div></div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="container" style="position:relative;z-index:10;margin-top:-38px;padding-bottom:0;">
+  <div class="search-wrap reveal">
+    <div class="sf"><label>Destination</label>
+      <select><option>Where to?</option><option>South Africa</option><option>Kenya</option><option>Tanzania</option><option>Botswana</option><option>Namibia</option><option>Zimbabwe</option><option>Eswatini</option><option>Zambia</option></select>
+    </div>
+    <div class="sdiv"></div>
+    <div class="sf"><label>Travel Dates</label><input type="text" placeholder="Pick dates" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'"></div>
+    <div class="sdiv"></div>
+    <div class="sf"><label>Travelers</label>
+      <select><option>1 Person</option><option>2 People</option><option>3-5 People</option><option>6-10 (Group)</option><option>10+ Large</option></select>
+    </div>
+    <button class="btn btn-gold" onclick="location.href='destinations.html'">Search →</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-imgs reveal">
+        <div class="ab-main"><img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=900&q=80" alt="Safari guide with traveler"></div>
+        <div class="ab-accent"><img src="https://images.unsplash.com/photo-1504432842672-1a79f78e4084?w=400&q=80" alt="Lion in savanna"></div>
+        <div class="ab-badge"><div class="big">12+</div><div class="sm">Years<br>of Excellence</div></div>
+      </div>
+      <div class="about-text reveal delay-1">
+        <div class="section-tag"><span class="eyebrow">Who We Are</span></div>
+        <h2>Africa's Trusted <em style="font-style:italic;color:var(--gold)">Tourism</em> Experts</h2>
+        <p>CALF'S TOURS was born from a deep love for Africa's unparalleled beauty. For over a decade, we've been crafting extraordinary journeys that connect travelers with the soul of this magnificent continent.</p>
+        <p>Our passionate team of local experts brings you authentic experiences that go beyond the ordinary — from the sweeping Serengeti to Victoria Falls to the pristine beaches of Mozambique.</p>
+        <div class="feat-grid">
+          <div class="feat"><div class="feat-icon">🦁</div><div class="feat-text"><h4>Expert Local Guides</h4><p>Certified wildlife specialists</p></div></div>
+          <div class="feat"><div class="feat-icon">🏨</div><div class="feat-text"><h4>Luxury Stays</h4><p>Handpicked lodges & camps</p></div></div>
+          <div class="feat"><div class="feat-icon">✈️</div><div class="feat-text"><h4>Seamless Travel</h4><p>Full logistics & transfers</p></div></div>
+          <div class="feat"><div class="feat-icon">🛡️</div><div class="feat-text"><h4>Safe & Reliable</h4><p>Insurance assistance included</p></div></div>
+        </div>
+        <a href="destinations.html" class="btn btn-green">Explore Our Story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="section-tag"><span class="eyebrow">Featured Destinations</span></div>
+      <h2>Breathtaking African Destinations</h2>
+      <p>From red Namib dunes to the Okavango Delta — every corner of Africa holds a story waiting for you.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dcard big reveal" onclick="location.href='destinations.html'">
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=80" alt="South Africa">
+        <div class="dcard-overlay"></div>
+        <div class="dcard-body"><div class="dcard-sub">Southern Africa</div><div class="dcard-name">South Africa</div><div class="dcard-foot"><div class="dcard-price">From <strong>R1,299</strong>/person</div><button class="dcard-btn">View Packages</button></div></div>
+      </div>
+      <div class="dcard reveal delay-1" onclick="location.href='destinations.html'">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80" alt="Kenya">
+        <div class="dcard-overlay"></div>
+        <div class="dcard-body"><div class="dcard-sub">East Africa</div><div class="dcard-name">Kenya</div><div class="dcard-foot"><div class="dcard-price">From <strong>R1,499</strong></div><button class="dcard-btn">View</button></div></div>
+      </div>
+      <div class="dcard reveal delay-2" onclick="location.href='destinations.html'">
+        <img src="https://images.unsplash.com/photo-1498429089284-41f8cf3ffd39?w=600&q=80" alt="Tanzania">
+        <div class="dcard-overlay"></div>
+        <div class="dcard-body"><div class="dcard-sub">East Africa</div><div class="dcard-name">Tanzania</div><div class="dcard-foot"><div class="dcard-price">From <strong>R1,599</strong></div><button class="dcard-btn">View</button></div></div>
+      </div>
+      <div class="dcard reveal delay-1" onclick="location.href='destinations.html'">
+        <img src="https://images.unsplash.com/photo-1535941339077-2dd1c7963098?w=600&q=80" alt="Botswana">
+        <div class="dcard-overlay"></div>
+        <div class="dcard-body"><div class="dcard-sub">Southern Africa</div><div class="dcard-name">Botswana</div><div class="dcard-foot"><div class="dcard-price">From <strong>R1,899</strong></div><button class="dcard-btn">View</button></div></div>
+      </div>
+      <div class="dcard reveal delay-2" onclick="location.href='destinations.html'">
+        <img src="https://images.unsplash.com/photo-1520326096978-2bd0d0a5aaf9?w=600&q=80" alt="Namibia">
+        <div class="dcard-overlay"></div>
+        <div class="dcard-body"><div class="dcard-sub">Southern Africa</div><div class="dcard-name">Namibia</div><div class="dcard-foot"><div class="dcard-price">From <strong>R1,399</strong></div><button class="dcard-btn">View</button></div></div>
+      </div>
+      <div class="dcard big reveal delay-3" onclick="location.href='destinations.html'">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80" alt="Zimbabwe">
+        <div class="dcard-overlay"></div>
+        <div class="dcard-body"><div class="dcard-sub">Southern Africa</div><div class="dcard-name">Zimbabwe</div><div class="dcard-foot"><div class="dcard-price">From <strong>R1,199</strong>/person</div><button class="dcard-btn">View Packages</button></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px;" class="reveal"><a href="destinations.html" class="btn btn-dark">View All Destinations →</a></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="section-tag"><span class="eyebrow">Tour Packages</span></div>
+      <h2>Curated African Experiences</h2>
+      <p style="color:rgba(255,255,255,0.55)">Every package crafted to deliver the extraordinary. Choose your adventure.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="pcard featured reveal">
+        <div class="pcard-img"><img src="https://images.unsplash.com/photo-1574068468668-a05a11f871da?w=500&q=80" alt="Safari Adventure"><div class="pbadge">Most Popular</div></div>
+        <div class="pcard-body">
+          <div class="pcard-type">Wildlife</div>
+          <div class="pcard-name">Safari Adventure</div>
+          <ul class="pcard-list"><li>Big Five game drives</li><li>Luxury tented bush camps</li><li>Expert wildlife guide</li><li>All meals & park fees</li><li>Sundowner experiences</li></ul>
+          <div class="pcard-price"><span class="pcard-from">From</span><span class="pcard-amt">R1,299</span><span class="pcard-per">/person</span></div>
+          <a href="packages.html" class="btn btn-gold">Book Package</a>
+        </div>
+      </div>
+      <div class="pcard reveal delay-1">
+        <div class="pcard-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Beach Escape"></div>
+        <div class="pcard-body">
+          <div class="pcard-type">Beach & Ocean</div>
+          <div class="pcard-name">Beach Escape</div>
+          <ul class="pcard-list"><li>Mozambique & Zanzibar</li><li>Beachfront resort stays</li><li>Snorkeling & diving</li><li>Dhow sunset cruise</li><li>Spa & wellness access</li></ul>
+          <div class="pcard-price"><span class="pcard-from">From</span><span class="pcard-amt">R999</span><span class="pcard-per">/person</span></div>
+          <a href="packages.html" class="btn btn-outline-white" style="border-color:rgba(255,255,255,0.3);">View Details</a>
+        </div>
+      </div>
+      <div class="pcard reveal delay-2">
+        <div class="pcard-img"><img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=500&q=80" alt="Cultural Experience"></div>
+        <div class="pcard-body">
+          <div class="pcard-type">Heritage</div>
+          <div class="pcard-name">Cultural Journey</div>
+          <ul class="pcard-list"><li>Maasai & Zulu villages</li><li>Ancient heritage sites</li><li>Traditional ceremonies</li><li>Local cuisine immersion</li><li>Craft market tours</li></ul>
+          <div class="pcard-price"><span class="pcard-from">From</span><span class="pcard-amt">R849</span><span class="pcard-per">/person</span></div>
+          <a href="packages.html" class="btn btn-outline-white" style="border-color:rgba(255,255,255,0.3);">View Details</a>
+        </div>
+      </div>
+      <div class="pcard reveal delay-3">
+        <div class="pcard-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&q=80" alt="Family Vacation"></div>
+        <div class="pcard-body">
+          <div class="pcard-type">Family Travel</div>
+          <div class="pcard-name">Family Vacation</div>
+          <ul class="pcard-list"><li>Child-friendly game drives</li><li>Group & family discounts</li><li>Kids safari programs</li><li>Safe vetted lodges</li><li>Flexible itineraries</li></ul>
+          <div class="pcard-price"><span class="pcard-from">From</span><span class="pcard-amt">R799</span><span class="pcard-per">/person</span></div>
+          <a href="packages.html" class="btn btn-outline-white" style="border-color:rgba(255,255,255,0.3);">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="section-tag"><span class="eyebrow">Why CALF'S TOURS</span></div>
+      <h2>The CALF'S TOURS Difference</h2>
+      <p>We don't just plan trips — we create memories that last a lifetime.</p>
+    </div>
+    <div class="why-grid">
+      <div class="wcard reveal"><div class="wicon">🏆</div><h4>Expert Local Guides</h4><p>Certified specialists with deep knowledge of Africa's wildlife, culture and landscapes.</p></div>
+      <div class="wcard reveal delay-1"><div class="wicon">💎</div><h4>Luxury Experiences</h4><p>Handpicked lodges, private camps and exclusive access to Africa's finest destinations.</p></div>
+      <div class="wcard reveal delay-2"><div class="wicon">💰</div><h4>Transparent Pricing</h4><p>All-inclusive packages with no hidden costs. Best value for your African adventure.</p></div>
+      <div class="wcard reveal delay-3"><div class="wicon">🔒</div><h4>Secure Booking</h4><p>Encrypted online booking with flexible payments and full refund policies.</p></div>
+      <div class="wcard reveal"><div class="wicon">📞</div><h4>24/7 Support</h4><p>Round-the-clock assistance from our dedicated travel consultants worldwide.</p></div>
+      <div class="wcard reveal delay-1"><div class="wicon">🗺️</div><h4>Custom Itineraries</h4><p>Every journey tailored precisely to your interests, pace and travel style.</p></div>
+      <div class="wcard reveal delay-2"><div class="wicon">🚗</div><h4>Airport Transfers</h4><p>Seamless luxury vehicle pickups and drop-offs with professional drivers.</p></div>
+      <div class="wcard reveal delay-3"><div class="wicon">🛡️</div><h4>Travel Insurance</h4><p>Comprehensive travel insurance assistance and emergency evacuation support.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="section-tag"><span class="eyebrow">Traveler Stories</span></div>
+      <h2>Words From the Wild</h2>
+      <p>Thousands of travelers have trusted CALF'S TOURS to show them Africa's wonders.</p>
+    </div>
+    <div class="ttrack-wrap reveal">
+      <div class="ttrack" id="ttrack">
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="tquote">"The Serengeti safari was nothing short of magical. Witnessing the Great Migration with our expert guide was the single greatest experience of my life."</div><div class="tperson"><div class="tava"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah"></div><div><div class="tname">Sarah Hoffmann</div><div class="tfrom">🇩🇪 Germany · Kenya Safari</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="tquote">"From Eswatini to Kruger — CALF'S TOURS crafted a southern Africa journey perfectly balanced between adventure and luxury. The attention to detail was extraordinary."</div><div class="tperson"><div class="tava"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="James"></div><div><div class="tname">James Mathews</div><div class="tfrom">🇬🇧 United Kingdom · Southern Africa</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="tquote">"Our family safari in Botswana was absolutely perfect. The kids had the time of their lives and we felt completely safe. The Okavango Delta camp was unforgettable."</div><div class="tperson"><div class="tava"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Amara"></div><div><div class="tname">Amara Lindqvist</div><div class="tfrom">🇸🇪 Sweden · Family Safari</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="tquote">"Victoria Falls took my breath away. CALF'S TOURS organised a sunrise helicopter flight and a moonlit dinner by the falls. I proposed to my partner there. Perfection."</div><div class="tperson"><div class="tava"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Raj"></div><div><div class="tname">Raj Nkosi</div><div class="tfrom">🇺🇸 USA · Zimbabwe Romantic Tour</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="tquote">"As a solo traveler, CALF'S TOURS made me feel completely at ease. Their cultural tour through Tanzania's Maasai communities was authentic, respectful, and deeply moving."</div><div class="tperson"><div class="tava"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Yuki"></div><div><div class="tname">Yuki Tanaka</div><div class="tfrom">🇯🇵 Japan · Tanzania Cultural Tour</div></div></div></div>
+      </div>
+    </div>
+    <div class="tcontrols reveal">
+      <button class="tarrow" id="tprev">←</button>
+      <div class="tdots" id="tdots"></div>
+      <button class="tarrow" id="tnext">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY PREVIEW -->
+<section id="gallery-prev">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="section-tag"><span class="eyebrow">Visual Africa</span></div>
+      <h2>Africa Through Our Lens</h2>
+      <p style="color:rgba(255,255,255,0.5)">A glimpse of the extraordinary moments that await you.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80" alt="Lion pride"><div class="ghover"><span>⊕</span></div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1474440692490-2e83ae13ba29?w=500&q=80" alt="Elephant"><div class="ghover"><span>⊕</span></div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=500&q=80" alt="Sunset"><div class="ghover"><span>⊕</span></div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80" alt="Safari"><div class="ghover"><span>⊕</span></div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1504432842672-1a79f78e4084?w=500&q=80" alt="Lion closeup"><div class="ghover"><span>⊕</span></div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1580892740054-5a8b1e7e7ad8?w=500&q=80" alt="Beach"><div class="ghover"><span>⊕</span></div></div>
+    </div>
+    <div class="gal-more reveal"><a href="gallery.html" class="btn btn-gold">View Full Gallery →</a></div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="section-tag"><span class="eyebrow">Travel Insights</span></div>
+      <h2>Stories From the Field</h2>
+      <p>Insider guides, travel tips and adventures from our expert team.</p>
+    </div>
+    <div class="blog-grid reveal">
+      <div class="bcard"><div class="bimg"><img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=700&q=80" alt="Safari guide"></div><div class="bbody"><div class="btag">Safari Guide</div><h3 class="btitle">The Ultimate Guide to Africa's Top Safari Destinations in 2025</h3><p class="bexcerpt">From the Maasai Mara to the Okavango Delta — we rank Africa's finest wildlife destinations and reveal the best time to visit each.</p><div class="bmeta"><span>June 2025 · 8 min</span><a href="blog.html" class="more">Read More →</a></div></div></div>
+      <div class="bcard"><div class="bimg"><img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=500&q=80" alt="Culture"></div><div class="bbody"><div class="btag">Travel Tips</div><h3 class="btitle">Best Time to Visit Africa: A Month-by-Month Guide</h3><p class="bexcerpt">Timing is everything in Africa. Our seasonal breakdown ensures you witness the migration and experience the continent at its peak.</p><div class="bmeta"><span>May 2025 · 6 min</span><a href="blog.html" class="more">Read More →</a></div></div></div>
+      <div class="bcard"><div class="bimg"><img src="https://images.unsplash.com/photo-1520326096978-2bd0d0a5aaf9?w=500&q=80" alt="Namibia dunes"></div><div class="bbody"><div class="btag">First-Timers</div><h3 class="btitle">Africa First-Timer? 15 Essential Tips Before You Go</h3><p class="bexcerpt">Visas, vaccinations, packing lists and cultural etiquette — everything first-time Africa travelers need for a flawless trip.</p><div class="bmeta"><span>Apr 2025 · 5 min</span><a href="blog.html" class="more">Read More →</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta-banner">
+  <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&q=80" alt="Africa landscape">
+  <div class="overlay"></div>
+  <div class="container"><div class="inner">
+    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">Start Your Journey</div>
+    <h2>Ready to Discover Africa?</h2>
+    <p>Let our expert team craft your perfect African adventure. Get a personalized quote within 24 hours — no obligation, no fees.</p>
+    <div class="btns">
+      <a href="contact.html#booking" class="btn btn-gold">Request Free Quote →</a>
+      <a href="https://wa.me/26876000000" class="btn btn-outline-white">💬 WhatsApp Us</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><img src="logo.png" alt="CALF'S TOURS" class="logo-img"></div>
+        <p>Doing more for less. Your trusted partner for extraordinary African travel experiences across Africa since 2013.</p>
+        <div class="newsletter-row"><input type="email" placeholder="Your email address..."><button onclick="newsletterSubmit(this)">Go</button></div>
+      </div>
+      <div class="footer-col"><h5>Destinations</h5><ul><li><a href="destinations.html">South Africa</a></li><li><a href="destinations.html">Kenya</a></li><li><a href="destinations.html">Tanzania</a></li><li><a href="destinations.html">Botswana</a></li><li><a href="destinations.html">Namibia</a></li><li><a href="destinations.html">Eswatini</a></li></ul></div>
+      <div class="footer-col"><h5>Packages</h5><ul><li><a href="packages.html">Safari Adventure</a></li><li><a href="packages.html">Beach Escape</a></li><li><a href="packages.html">Cultural Journey</a></li><li><a href="packages.html">Family Vacation</a></li><li><a href="packages.html">Honeymoon Tours</a></li><li><a href="packages.html">Group Tours</a></li></ul></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="contact.html#booking">Book Now</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CALF'S TOURS. All rights reserved. Kingdom of Eswatini.</span>
+      <div class="social-icons">
+        <a href="#" class="soc">📘</a><a href="#" class="soc">📷</a><a href="#" class="soc">🐦</a><a href="#" class="soc">▶️</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/26876000000" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<script src="main.js"></script>
+<script>
+// Hero Slider
+(function(){
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('sdots');
+  let cur = 0;
+  slides.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className='sdot'+(i===0?' on':'');
+    d.onclick=()=>go(i);
+    dotsEl.appendChild(d);
+  });
+  function go(n){
+    slides[cur].classList.remove('active');
+    document.querySelectorAll('.sdot')[cur].classList.remove('on');
+    cur=n;
+    slides[cur].classList.add('active');
+    document.querySelectorAll('.sdot')[cur].classList.add('on');
+  }
+  setInterval(()=>go((cur+1)%slides.length),5000);
+})();
+
+// Testimonials
+(function(){
+  const track=document.getElementById('ttrack');
+  const cards=track.querySelectorAll('.tcard');
+  const dotsEl=document.getElementById('tdots');
+  let cur=0;
+  function cw(){return window.innerWidth<600?window.innerWidth-56:392;}
+  cards.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='tdot'+(i===0?' on':'');
+    d.onclick=()=>go(i);
+    dotsEl.appendChild(d);
+  });
+  function go(n){
+    cur=Math.max(0,Math.min(n,cards.length-1));
+    track.style.transform=`translateX(-R{cur*(cw()+22)}px)`;
+    document.querySelectorAll('.tdot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  }
+  document.getElementById('tnext').onclick=()=>go((cur+1)%cards.length);
+  document.getElementById('tprev').onclick=()=>go((cur-1+cards.length)%cards.length);
+  setInterval(()=>go((cur+1)%cards.length),4800);
+  window.addEventListener('resize',()=>go(cur));
+})();
+</script>
+</body>
+</html>

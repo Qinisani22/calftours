@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact & Book | CALF'S TOURS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== CONTACT GRID ===== */
+.contact-section { padding:80px 0; background:var(--bg); }
+.contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+
+/* ===== INFO SIDE ===== */
+.contact-info h2 { margin-bottom:14px; }
+.contact-info > p { color:var(--text-muted); line-height:1.85; margin-bottom:36px; font-size:0.97rem; }
+.contact-cards { display:flex; flex-direction:column; gap:16px; }
+.ccard { display:flex; align-items:flex-start; gap:16px; padding:20px; background:var(--surface); border-radius:var(--radius); border:1px solid var(--border); transition:border-color var(--transition), box-shadow var(--transition); }
+.ccard:hover { border-color:var(--gold); box-shadow:var(--shadow); }
+.ccard-icon { width:46px; height:46px; border-radius:12px; background:var(--gold-dim); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.ccard-body h4 { font-family:'Inter',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
+.ccard-body p { font-size:0.9rem; font-weight:600; line-height:1.5; }
+.ccard-body a { color:var(--text); transition:color var(--transition); }
+.ccard-body a:hover { color:var(--gold); }
+
+/* WhatsApp btn */
+.wa-btn { display:inline-flex; align-items:center; gap:10px; padding:15px 28px; background:#25D366; color:var(--white); border-radius:var(--radius); font-weight:700; font-size:0.88rem; transition:all var(--transition); margin-top:20px; }
+.wa-btn:hover { background:#1ebe5c; transform:translateY(-2px); box-shadow:0 8px 28px rgba(37,211,102,0.38); }
+.wa-btn svg { width:20px; height:20px; }
+
+/* Social row */
+.social-row { display:flex; gap:10px; margin-top:20px; }
+.social-btn { width:44px; height:44px; border-radius:10px; background:var(--surface); border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1.05rem; cursor:pointer; transition:all var(--transition); }
+.social-btn:hover { background:var(--gold); border-color:var(--gold); transform:translateY(-2px); }
+
+/* ===== MAP ===== */
+.map-section { padding:0 0 80px; background:var(--bg); }
+.map-wrap { border-radius:var(--radius-lg); overflow:hidden; height:420px; box-shadow:var(--shadow-lg); border:1px solid var(--border); }
+.map-wrap iframe { width:100%; height:100%; border:none; display:block; }
+
+/* ===== BOOKING FORM ===== */
+#booking { background:var(--green); padding:100px 0; }
+.booking-layout { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.booking-info h2 { color:var(--white); margin-bottom:14px; }
+.booking-info > p { color:rgba(255,255,255,0.72); line-height:1.85; margin-bottom:32px; font-size:0.97rem; }
+.bperks { display:flex; flex-direction:column; gap:14px; }
+.bperk { display:flex; align-items:center; gap:12px; color:rgba(255,255,255,0.82); font-size:0.87rem; }
+.bperk-dot { width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700; color:var(--gold); flex-shrink:0; }
+.booking-card { background:var(--surface); border-radius:var(--radius-lg); padding:44px; box-shadow:var(--shadow-lg); }
+.booking-card h3 { font-family:'Inter',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:8px; }
+.booking-card .sub { font-size:0.83rem; color:var(--text-muted); margin-bottom:28px; padding-bottom:22px; border-bottom:1px solid var(--border); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-group { margin-bottom:14px; }
+.form-group label { display:block; font-size:0.7rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; }
+.form-control { width:100%; padding:12px 15px; border:1.5px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font-family:'Inter',sans-serif; font-size:0.88rem; outline:none; transition:border-color var(--transition), box-shadow var(--transition); }
+.form-control:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,0.12); }
+.form-control option { background:var(--surface); }
+textarea.form-control { resize:vertical; min-height:90px; }
+.submit-btn { width:100%; padding:17px; background:var(--gold); color:var(--charcoal); border:none; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:all var(--transition); margin-top:4px; }
+.submit-btn:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 28px rgba(212,175,55,0.45); }
+.submit-btn.sent { background:var(--green); color:var(--white); transform:none; }
+.form-note { text-align:center; font-size:0.73rem; color:var(--text-muted); margin-top:12px; }
+
+/* ===== FAQ ===== */
+.faq-section { background:var(--surface); padding:80px 0; }
+.faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.faq-q { padding:18px 22px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:600; transition:background var(--transition); }
+.faq-q:hover { background:var(--surface-2); }
+.faq-q.open { background:var(--gold-dim); color:var(--gold); }
+.faq-icon { font-size:1.2rem; font-weight:300; transition:transform var(--transition); flex-shrink:0; }
+.faq-q.open .faq-icon { transform:rotate(45deg); }
+.faq-a { max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.3s ease; }
+.faq-a.open { max-height:300px; }
+.faq-a-inner { padding:0 22px 18px; font-size:0.85rem; color:var(--text-muted); line-height:1.75; }
+
+@media(max-width:1024px){ .contact-layout,.booking-layout{grid-template-columns:1fr;gap:40px;} .faq-grid{grid-template-columns:1fr;} }
+@media(max-width:600px){ .form-row{grid-template-columns:1fr;} .booking-card{padding:28px 22px;} }
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><img src="logo.png" alt="CALF'S TOURS" class="logo-img"></a>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="packages.html">Packages</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav-right"><button class="theme-btn" id="themeBtn">🌙</button><a href="#booking" class="btn btn-gold btn-sm">Book Now</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav"><button class="mob-close">✕</button><a href="index.html">Home</a><a href="destinations.html">Destinations</a><a href="packages.html">Packages</a><a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <img class="page-hero-img" src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&q=80" alt="Contact CALF TOURS">
+  <div class="page-hero-overlay"></div>
+  <div class="container"><div class="page-hero-content">
+    <div class="eyebrow">Get In Touch</div>
+    <h1>We'd Love to<br>Hear From You</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> › <span>Contact</span></div>
+  </div></div>
+</div>
+
+<!-- CONTACT INFO -->
+<div class="contact-section">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <div class="section-tag"><span class="eyebrow">Contact Us</span></div>
+        <h2>Let's Plan Your<br><em style="font-style:italic;color:var(--gold)">Perfect Trip</em></h2>
+        <p>Ready to explore Africa? Our dedicated travel consultants are on hand to answer your questions, craft personalized itineraries and ensure your African journey is everything you dream of — and more.</p>
+        <div class="contact-cards">
+          <div class="ccard">
+            <div class="ccard-icon">📍</div>
+            <div class="ccard-body">
+              <h4>Our Office</h4>
+              <p>Mbabane, Kingdom of Eswatini<br>Southern Africa</p>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="ccard-icon">📞</div>
+            <div class="ccard-body">
+              <h4>Phone</h4>
+              <p><a href="tel:+26876000000">+268 7600 0000</a></p>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="ccard-icon">✉️</div>
+            <div class="ccard-body">
+              <h4>Email</h4>
+              <p><a href="mailto:info@calftours.com">info@calftours.com</a></p>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="ccard-icon">🕐</div>
+            <div class="ccard-body">
+              <h4>Office Hours</h4>
+              <p>Mon–Fri: 8:00 AM – 6:00 PM SAST<br>Saturday: 9:00 AM – 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/26876000000" class="wa-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Chat on WhatsApp Now
+        </a>
+        <div class="social-row">
+          <a href="#" class="social-btn" title="Facebook">📘</a>
+          <a href="#" class="social-btn" title="Instagram">📷</a>
+          <a href="#" class="social-btn" title="Twitter">🐦</a>
+          <a href="#" class="social-btn" title="TikTok">🎵</a>
+          <a href="#" class="social-btn" title="YouTube">▶️</a>
+        </div>
+      </div>
+
+      <!-- QUICK CONTACT FORM -->
+      <div class="reveal delay-1">
+        <div class="booking-card" style="margin:0;">
+          <h3>Send Us a Message</h3>
+          <div class="sub">We'll respond within 2 business hours.</div>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input class="form-control" type="text" placeholder="Your first name"></div>
+            <div class="form-group"><label>Last Name</label><input class="form-control" type="text" placeholder="Your last name"></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input class="form-control" type="email" placeholder="your@email.com"></div>
+          <div class="form-group"><label>Subject</label>
+            <select class="form-control">
+              <option>General Enquiry</option>
+              <option>Package Information</option>
+              <option>Custom Itinerary Request</option>
+              <option>Group Booking</option>
+              <option>Quote Request</option>
+              <option>Complaint / Feedback</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Your Message</label><textarea class="form-control" rows="5" placeholder="Tell us how we can help..."></textarea></div>
+          <button class="submit-btn" id="msgBtn" onclick="sendMsg()">✦ Send Message</button>
+          <div class="form-note">🔒 Your details are safe with us. No spam, ever.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="section-tag"><span class="eyebrow">Our Location</span></div>
+      <h2>Find Us in Eswatini</h2>
+      <p>Based in the heart of Southern Africa — perfectly positioned to connect you with all of Africa's wonders.</p>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57520.92!2d31.1367!3d-26.3186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ee7bad1c4b3c4cf%3A0x0!2sMbabane%2C%20Eswatini!5e0!3m2!1sen!2s!4v1700000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="CALF'S TOURS office location in Mbabane, Eswatini">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING FORM -->
+<section id="booking">
+  <div class="container">
+    <div class="booking-layout">
+      <div class="booking-info reveal">
+        <div class="section-tag"><span class="eyebrow" style="color:rgba(255,255,255,0.7);">Book Your Journey</span></div>
+        <h2>Start Your<br><em style="color:var(--gold);font-style:italic;">African Story</em></h2>
+        <p>Fill in your details and our travel experts will craft a personalized proposal for your perfect African journey — within 24 hours, no obligation.</p>
+        <div class="bperks">
+          <div class="bperk"><div class="bperk-dot">✓</div>Personalized itinerary within 24 hours</div>
+          <div class="bperk"><div class="bperk-dot">✓</div>No booking fees — pay only when confirmed</div>
+          <div class="bperk"><div class="bperk-dot">✓</div>Flexible dates & full package customization</div>
+          <div class="bperk"><div class="bperk-dot">✓</div>Secure payment — multiple currencies accepted</div>
+          <div class="bperk"><div class="bperk-dot">✓</div>Free cancellation up to 30 days before travel</div>
+          <div class="bperk"><div class="bperk-dot">✓</div>24/7 on-trip emergency support included</div>
+        </div>
+        <div style="margin-top:40px;display:flex;align-items:center;gap:18px;">
+          <img src="https://images.unsplash.com/photo-1574068468668-a05a11f871da?w=300&q=80" alt="Safari" style="width:100px;height:80px;object-fit:cover;border-radius:10px;border:3px solid rgba(255,255,255,0.2);">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&q=80" alt="Beach" style="width:100px;height:80px;object-fit:cover;border-radius:10px;border:3px solid rgba(255,255,255,0.2);">
+          <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=300&q=80" alt="Culture" style="width:100px;height:80px;object-fit:cover;border-radius:10px;border:3px solid rgba(255,255,255,0.2);">
+        </div>
+      </div>
+
+      <div class="reveal delay-1">
+        <div class="booking-card">
+          <h3>Request a Free Quote</h3>
+          <div class="sub">Our experts respond within 24 hours — guaranteed.</div>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input class="form-control" type="text" placeholder="First name"></div>
+            <div class="form-group"><label>Last Name</label><input class="form-control" type="text" placeholder="Last name"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Email</label><input class="form-control" type="email" placeholder="your@email.com"></div>
+            <div class="form-group"><label>Phone / WhatsApp</label><input class="form-control" type="tel" placeholder="+268 xxxx xxxx"></div>
+          </div>
+          <div class="form-group"><label>Country of Origin</label><input class="form-control" type="text" placeholder="Where are you traveling from?"></div>
+          <div class="form-group"><label>Preferred Destination</label>
+            <select class="form-control">
+              <option value="">Select destination...</option>
+              <option>South Africa</option><option>Kenya</option><option>Tanzania</option>
+              <option>Botswana</option><option>Namibia</option><option>Zimbabwe</option>
+              <option>Eswatini</option><option>Zambia</option><option>Multi-Country Tour</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Travel Date</label><input class="form-control" type="date"></div>
+            <div class="form-group"><label>Number of Travelers</label>
+              <select class="form-control"><option>1 Person</option><option>2 People</option><option>3–5 People</option><option>6–10 (Group)</option><option>10+ (Large Group)</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Package Type</label>
+              <select class="form-control"><option>Safari Adventure</option><option>Beach Escape</option><option>Cultural Journey</option><option>Family Vacation</option><option>Honeymoon</option><option>Custom Package</option></select>
+            </div>
+            <div class="form-group"><label>Budget (per person)</label>
+              <select class="form-control"><option>R500–R999</option><option>R1,000–R2,000</option><option>R2,000–R5,000</option><option>R5,000+</option><option>Flexible</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>Special Requests / Notes</label>
+            <textarea class="form-control" rows="3" placeholder="Dietary needs, accessibility requirements, special occasions, specific interests..."></textarea>
+          </div>
+          <button class="submit-btn" id="quoteBtn" onclick="sendQuote()">✦ Request My Free Quote</button>
+          <div class="form-note">🔒 Secure & confidential. No spam, no obligation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="container">
+    <div class="sec-hdr reveal">
+      <div class="section-tag"><span class="eyebrow">FAQ</span></div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know before booking your African adventure with CALF TOURS.</p>
+    </div>
+    <div class="faq-grid reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How far in advance should I book? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">We recommend booking at least 3–6 months in advance, especially for peak season (July–October) when the Great Migration occurs. For Christmas and New Year travel, booking 9–12 months ahead is advisable to secure the best lodges and prices.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is included in your packages? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Our packages typically include accommodation, all meals (unless stated), game drives or activities, park fees, expert guides, and airport transfers. International flights are not included by default but can be arranged separately. Each package listing clearly states what's included.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do I need vaccinations to visit Africa? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Requirements vary by country. Yellow fever vaccination is required for some destinations. Malaria prophylaxis is recommended for most safari areas. We advise consulting a travel health clinic 6–8 weeks before travel. We provide a full health briefing with every booking.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is Africa safe for tourists? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes — the destinations we operate in are well-established tourism areas with excellent safety records. Our guides are fully vetted and certified. We also provide 24/7 emergency support throughout your trip and partner only with reputable, licensed accommodation providers.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can you arrange visas on my behalf? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">We provide detailed visa guidance for each destination and can assist with the application process, including invitation letters where required. Many African countries offer visa-on-arrival or e-visa options. We recommend starting the process at least 6 weeks before travel.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What currencies do you accept? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">We accept payment in USD, EUR, GBP, ZAR, SZL, KES and BWP. Secure online payment is available via card, bank transfer or PayPal. A 20% deposit is required to confirm a booking, with the balance due 60 days before travel.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is your cancellation policy? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Cancellations more than 60 days before travel receive a full deposit refund. 30–60 days: 50% refund. Less than 30 days: no refund, but we can apply the value toward a future booking. Travel insurance is strongly recommended and we can assist in arranging coverage.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can you create a custom itinerary for us? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Absolutely — custom itineraries are our specialty. Whether you want to combine multiple countries, include specific wildlife events, celebrate a honeymoon, or travel with young children, our experts will design a journey tailored exactly to your wishes. Contact us for a free consultation.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand"><div class="logo"><img src="logo.png" alt="CALF'S TOURS" class="logo-img"></div><p>Doing more for less. Your trusted partner for extraordinary African travel experiences across Africa since 2013.</p><div class="newsletter-row"><input type="email" placeholder="Your email..."><button onclick="newsletterSubmit(this)">Go</button></div></div>
+      <div class="footer-col"><h5>Destinations</h5><ul><li><a href="destinations.html">South Africa</a></li><li><a href="destinations.html">Kenya</a></li><li><a href="destinations.html">Tanzania</a></li><li><a href="destinations.html">Botswana</a></li><li><a href="destinations.html">Namibia</a></li><li><a href="destinations.html">Eswatini</a></li></ul></div>
+      <div class="footer-col"><h5>Packages</h5><ul><li><a href="packages.html">Safari Adventure</a></li><li><a href="packages.html">Beach Escape</a></li><li><a href="packages.html">Cultural Journey</a></li><li><a href="packages.html">Family Vacation</a></li><li><a href="packages.html">Honeymoon</a></li></ul></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="#booking">Book Now</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CALF'S TOURS. All rights reserved. Kingdom of Eswatini, Southern Africa.</span>
+      <div class="social-icons"><a href="#" class="soc">📘</a><a href="#" class="soc">📷</a><a href="#" class="soc">🐦</a><a href="#" class="soc">▶️</a></div>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/26876000000" class="wa-float">💬</a>
+
+<script src="main.js"></script>
+<script>
+function sendMsg() {
+  const btn = document.getElementById('msgBtn');
+  btn.classList.add('sent');
+  btn.textContent = '✓ Message Sent! We\'ll reply within 2 hours.';
+  setTimeout(() => { btn.classList.remove('sent'); btn.textContent = '✦ Send Message'; }, 4000);
+}
+function sendQuote() {
+  const btn = document.getElementById('quoteBtn');
+  btn.classList.add('sent');
+  btn.textContent = '✓ Quote Requested! Check your inbox within 24 hours.';
+  setTimeout(() => { btn.classList.remove('sent'); btn.textContent = '✦ Request My Free Quote'; }, 5000);
+}
+function toggleFaq(el) {
+  const isOpen = el.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-q').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+  // Open clicked if it was closed
+  if (!isOpen) { el.classList.add('open'); el.nextElementSibling.classList.add('open'); }
+}
+</script>
+</body>
+</html>

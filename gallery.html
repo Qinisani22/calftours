@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gallery | CALF'S TOURS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== FILTERS ===== */
+.gal-section { padding:60px 0 80px; }
+.filter-bar { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:48px; }
+.fbtn { padding:9px 22px; border-radius:4px; font-size:0.76rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border:1.5px solid var(--border); color:var(--text-muted); background:none; cursor:pointer; transition:all var(--transition); }
+.fbtn.active,.fbtn:hover { background:var(--gold); border-color:var(--gold); color:var(--charcoal); }
+
+/* ===== MASONRY GRID ===== */
+.masonry { columns:4; column-gap:14px; }
+.mitem { break-inside:avoid; margin-bottom:14px; border-radius:var(--radius); overflow:hidden; cursor:pointer; position:relative; display:block; }
+.mitem img { width:100%; display:block; border-radius:var(--radius); transition:transform 0.5s ease; }
+.mitem:hover img { transform:scale(1.05); }
+.mitem-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.45); border-radius:var(--radius); opacity:0; transition:opacity var(--transition); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+.mitem:hover .mitem-overlay { opacity:1; }
+.mitem-overlay .zoom { color:var(--white); font-size:1.8rem; }
+.mitem-label { color:var(--white); font-size:0.78rem; font-weight:600; letter-spacing:0.06em; text-align:center; }
+.mitem-cat { color:var(--gold); font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+.hidden-item { display:none; }
+
+/* ===== LIGHTBOX ===== */
+#lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.93); z-index:9999; align-items:center; justify-content:center; }
+#lightbox.open { display:flex; }
+#lightbox img { max-width:90vw; max-height:85vh; object-fit:contain; border-radius:8px; box-shadow:0 0 60px rgba(0,0,0,0.8); }
+.lb-close { position:absolute; top:24px; right:32px; color:rgba(255,255,255,0.7); font-size:2.2rem; cursor:pointer; background:none; border:none; line-height:1; transition:color var(--transition); }
+.lb-close:hover { color:var(--gold); }
+.lb-caption { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); text-align:center; color:rgba(255,255,255,0.75); }
+.lb-caption strong { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--white); display:block; }
+.lb-caption span { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); }
+.lb-nav { position:absolute; top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.25); background:rgba(0,0,0,0.4); color:var(--white); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.1rem; transition:all var(--transition); }
+.lb-nav:hover { border-color:var(--gold); color:var(--gold); }
+#lb-prev { left:24px; }
+#lb-next { right:24px; }
+
+@media(max-width:1024px){.masonry{columns:3;}}
+@media(max-width:768px){.masonry{columns:2;}}
+@media(max-width:480px){.masonry{columns:1;}}
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><img src="logo.png" alt="CALF'S TOURS" class="logo-img"></a>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="packages.html">Packages</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav-right"><button class="theme-btn" id="themeBtn">🌙</button><a href="contact.html#booking" class="btn btn-gold btn-sm">Book Now</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav"><button class="mob-close">✕</button><a href="index.html">Home</a><a href="destinations.html">Destinations</a><a href="packages.html">Packages</a><a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <img class="page-hero-img" src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=1600&q=80" alt="Africa gallery">
+  <div class="page-hero-overlay"></div>
+  <div class="container"><div class="page-hero-content">
+    <div class="eyebrow">Visual Africa</div>
+    <h1>Africa Through<br>Our Lens</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> › <span>Gallery</span></div>
+  </div></div>
+</div>
+
+<!-- GALLERY -->
+<div class="gal-section" style="background:var(--charcoal);">
+  <div class="container">
+    <div class="filter-bar">
+      <button class="fbtn active" onclick="filterGal(this,'all')">All Photos</button>
+      <button class="fbtn" onclick="filterGal(this,'wildlife')">🦁 Wildlife</button>
+      <button class="fbtn" onclick="filterGal(this,'safari')">🌅 Safaris</button>
+      <button class="fbtn" onclick="filterGal(this,'beach')">🏖️ Beaches</button>
+      <button class="fbtn" onclick="filterGal(this,'landscape')">⛰️ Landscapes</button>
+      <button class="fbtn" onclick="filterGal(this,'culture')">🎭 Culture</button>
+      <button class="fbtn" onclick="filterGal(this,'lodge')">🏕️ Lodges</button>
+    </div>
+
+    <div class="masonry" id="masonry">
+      <div class="mitem" data-cat="wildlife" data-src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1200&q=90" data-title="Lion Pride" data-loc="Serengeti, Tanzania" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80" alt="Lion Pride">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Lion Pride</div><div class="mitem-cat">Wildlife</div></div>
+      </div>
+      <div class="mitem" data-cat="safari" data-src="https://images.unsplash.com/photo-1574068468668-a05a11f871da?w=1200&q=90" data-title="Sundowner Drive" data-loc="Kruger, South Africa" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1574068468668-a05a11f871da?w=600&q=80" alt="Sundowner Drive" style="height:180px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Sundowner Drive</div><div class="mitem-cat">Safari</div></div>
+      </div>
+      <div class="mitem" data-cat="beach" data-src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=90" data-title="Zanzibar Beach" data-loc="Zanzibar, Tanzania" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Zanzibar Beach" style="height:280px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Zanzibar Beach</div><div class="mitem-cat">Beach</div></div>
+      </div>
+      <div class="mitem" data-cat="wildlife" data-src="https://images.unsplash.com/photo-1474440692490-2e83ae13ba29?w=1200&q=90" data-title="Elephant Herd at Dusk" data-loc="Chobe, Botswana" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1474440692490-2e83ae13ba29?w=600&q=80" alt="Elephant Herd" style="height:240px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Elephant Herd at Dusk</div><div class="mitem-cat">Wildlife</div></div>
+      </div>
+      <div class="mitem" data-cat="safari" data-src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=1200&q=90" data-title="Savanna Sunset" data-loc="Masai Mara, Kenya" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=600&q=80" alt="Savanna Sunset" style="height:210px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Savanna Sunset</div><div class="mitem-cat">Safari</div></div>
+      </div>
+      <div class="mitem" data-cat="landscape" data-src="https://images.unsplash.com/photo-1520326096978-2bd0d0a5aaf9?w=1200&q=90" data-title="Namib Red Dunes" data-loc="Sossusvlei, Namibia" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1520326096978-2bd0d0a5aaf9?w=600&q=80" alt="Namib Dunes" style="height:260px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Namib Red Dunes</div><div class="mitem-cat">Landscape</div></div>
+      </div>
+      <div class="mitem" data-cat="culture" data-src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=1200&q=90" data-title="Maasai Ceremony" data-loc="Amboseli, Kenya" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=600&q=80" alt="Maasai Ceremony" style="height:200px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Maasai Ceremony</div><div class="mitem-cat">Culture</div></div>
+      </div>
+      <div class="mitem" data-cat="lodge" data-src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=1200&q=90" data-title="Luxury Bush Camp" data-loc="Okavango, Botswana" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=600&q=80" alt="Luxury Bush Camp" style="height:230px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Luxury Bush Camp</div><div class="mitem-cat">Lodge</div></div>
+      </div>
+      <div class="mitem" data-cat="wildlife" data-src="https://images.unsplash.com/photo-1504432842672-1a79f78e4084?w=1200&q=90" data-title="Lion at Sunset" data-loc="Kruger, South Africa" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1504432842672-1a79f78e4084?w=600&q=80" alt="Lion at sunset" style="height:290px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Lion at Sunset</div><div class="mitem-cat">Wildlife</div></div>
+      </div>
+      <div class="mitem" data-cat="landscape" data-src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&q=90" data-title="Victoria Falls" data-loc="Zimbabwe & Zambia" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Victoria Falls" style="height:200px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Victoria Falls</div><div class="mitem-cat">Landscape</div></div>
+      </div>
+      <div class="mitem" data-cat="beach" data-src="https://images.unsplash.com/photo-1580892740054-5a8b1e7e7ad8?w=1200&q=90" data-title="Mozambique Coastline" data-loc="Vilanculos, Mozambique" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1580892740054-5a8b1e7e7ad8?w=600&q=80" alt="Mozambique beach" style="height:220px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Mozambique Coastline</div><div class="mitem-cat">Beach</div></div>
+      </div>
+      <div class="mitem" data-cat="safari" data-src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&q=90" data-title="Cape Town Panorama" data-loc="Cape Town, South Africa" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80" alt="Cape Town" style="height:250px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Cape Town Panorama</div><div class="mitem-cat">Landscape</div></div>
+      </div>
+      <div class="mitem" data-cat="culture" data-src="https://images.unsplash.com/photo-1546961342-ea5f62d4f077?w=1200&q=90" data-title="Local Market" data-loc="Nairobi, Kenya" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1546961342-ea5f62d4f077?w=600&q=80" alt="Local Market" style="height:200px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Local Market</div><div class="mitem-cat">Culture</div></div>
+      </div>
+      <div class="mitem" data-cat="wildlife" data-src="https://images.unsplash.com/photo-1535941339077-2dd1c7963098?w=1200&q=90" data-title="Giraffe at Dawn" data-loc="Nairobi, Kenya" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1535941339077-2dd1c7963098?w=600&q=80" alt="Giraffe" style="height:260px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Giraffe at Dawn</div><div class="mitem-cat">Wildlife</div></div>
+      </div>
+      <div class="mitem" data-cat="lodge" data-src="https://images.unsplash.com/photo-1498429089284-41f8cf3ffd39?w=1200&q=90" data-title="Infinity Pool Lodge" data-loc="Serengeti, Tanzania" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1498429089284-41f8cf3ffd39?w=600&q=80" alt="Infinity pool lodge" style="height:210px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Infinity Pool Lodge</div><div class="mitem-cat">Lodge</div></div>
+      </div>
+      <div class="mitem" data-cat="beach" data-src="https://images.unsplash.com/photo-1471922694854-ff1b63b20054?w=1200&q=90" data-title="Coral Reef Diving" data-loc="Zanzibar, Tanzania" onclick="openLb(this)">
+        <img src="https://images.unsplash.com/photo-1471922694854-ff1b63b20054?w=600&q=80" alt="Coral diving" style="height:200px;object-fit:cover;">
+        <div class="mitem-overlay"><div class="zoom">⊕</div><div class="mitem-label">Coral Reef Diving</div><div class="mitem-cat">Beach</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="if(event.target===this)closeLb()">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <button class="lb-nav" id="lb-prev" onclick="lbNav(-1)">←</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav" id="lb-next" onclick="lbNav(1)">→</button>
+  <div class="lb-caption"><strong id="lb-title"></strong><span id="lb-loc"></span></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand"><div class="logo"><img src="logo.png" alt="CALF'S TOURS" class="logo-img"></div><p>Doing more for less. Your trusted partner for extraordinary African travel experiences across Africa since 2013.</p><div class="newsletter-row"><input type="email" placeholder="Your email..."><button onclick="newsletterSubmit(this)">Go</button></div></div>
+      <div class="footer-col"><h5>Destinations</h5><ul><li><a href="destinations.html">South Africa</a></li><li><a href="destinations.html">Kenya</a></li><li><a href="destinations.html">Tanzania</a></li><li><a href="destinations.html">Botswana</a></li><li><a href="destinations.html">Namibia</a></li></ul></div>
+      <div class="footer-col"><h5>Packages</h5><ul><li><a href="packages.html">Safari Adventure</a></li><li><a href="packages.html">Beach Escape</a></li><li><a href="packages.html">Cultural Journey</a></li><li><a href="packages.html">Family Vacation</a></li></ul></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 CALF'S TOURS. All rights reserved.</span><div class="social-icons"><a href="#" class="soc">📘</a><a href="#" class="soc">📷</a><a href="#" class="soc">🐦</a><a href="#" class="soc">▶️</a></div></div>
+  </div>
+</footer>
+<a href="https://wa.me/26876000000" class="wa-float">💬</a>
+<script src="main.js"></script>
+<script>
+// Filter
+function filterGal(btn, cat) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.mitem').forEach(item => {
+    item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// Lightbox
+let allItems = [], curLb = 0;
+function buildItems() {
+  allItems = Array.from(document.querySelectorAll('.mitem')).filter(i => i.style.display !== 'none');
+}
+function openLb(el) {
+  buildItems();
+  curLb = allItems.indexOf(el);
+  showLb(curLb);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function showLb(i) {
+  const el = allItems[i];
+  document.getElementById('lb-img').src = el.dataset.src;
+  document.getElementById('lb-title').textContent = el.dataset.title;
+  document.getElementById('lb-loc').textContent = el.dataset.loc;
+}
+function lbNav(dir) {
+  curLb = (curLb + dir + allItems.length) % allItems.length;
+  showLb(curLb);
+}
+function closeLb() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+</script>
+</body>
+</html>
